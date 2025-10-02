@@ -1,0 +1,34 @@
+import os
+from building import *
+
+cwd = GetCurrentDir()
+
+src = Split('''
+src/main.c
+src/core/server_context.c
+src/core/operation_dispatcher.c
+src/protocol/frame_codec.c
+src/protocol/unified_codec.c
+src/protocol/unified_message.c
+src/storage/file_service.c
+src/transports/tcp/tcp_server.c
+''')
+
+CPPPATH = [
+	os.path.join(cwd, 'include'),
+	os.path.join(cwd, 'include', 'common'),
+	os.path.join(cwd, 'include', 'core'),
+	os.path.join(cwd, 'include', 'protocol'),
+	os.path.join(cwd, 'include', 'storage'),
+	os.path.join(cwd, 'include', 'transports'),
+]
+
+CPPDEFINES = []
+
+group = DefineGroup('server_tcp_rtthread', src,
+	depend=['RT_USING_DFS', 'SAL_USING_POSIX'],
+	CPPPATH=CPPPATH,
+	CPPDEFINES=CPPDEFINES)
+
+Return('group')
+
